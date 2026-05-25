@@ -1,0 +1,99 @@
+This project analyzes the Tokyo 2020 Olympic Games dataset using Power BI. The dashboard provides insights into medal distribution, 
+athlete performance, participating countries, and overall Olympic statistics through interactive visualizations.
+
+Objectives
+Analyze medal counts by country.
+Identify top-performing athletes and nations.
+Compare Gold, Silver, and Bronze medal distributions.
+Visualize participation across sports and events.
+Track Olympic performance through interactive reports.
+Dataset
+
+The dataset typically contains:
+
+Athlete Name
+Gender
+Country/NOC
+Sport
+Event
+Medal Type (Gold, Silver, Bronze)
+Team Information
+Data Preparation
+
+The following transformations were performed in Power Query:
+
+Removed duplicate records.
+Handled missing values.
+Renamed columns for consistency.
+Split and merged columns where necessary.
+Corrected data types.
+Standardized medal categories.
+Data Model
+Tables
+Athletes
+Medals
+Countries
+Events
+Relationships
+Country ID → Countries Table
+Athlete ID → Athletes Table
+Event ID → Events Table
+
+Primary and foreign key relationships were used to create an efficient data model.
+
+Dashboard Features
+KPI Cards
+Total Athletes
+Total Countries
+Total Events
+Total Medals
+Bar Charts
+Top 10 Countries by Medal Count
+Medals by Sport
+Pie Charts
+Medal Distribution by Type
+Gender Participation
+Line Charts
+Event-wise Trends
+Medal Distribution Analysis
+Maps
+Country-wise Medal Distribution
+Slicers
+Country
+Sport
+Gender
+Medal Type
+Key Insights
+Identified countries with the highest medal counts.
+Analyzed sport-wise performance trends.
+Compared male and female athlete participation.
+Evaluated medal distribution across nations.
+Tools Used
+Microsoft Power BI Desktop
+Power Query
+DAX
+Excel/CSV Dataset
+DAX Measures
+Total Medals
+Total Medals = COUNTROWS(Olympics)
+Gold Medals
+Gold Medals =
+CALCULATE(
+    COUNTROWS(Olympics),
+    Olympics[Medal] = "Gold"
+)
+Silver Medals
+Silver Medals =
+CALCULATE(
+    COUNTROWS(Olympics),
+    Olympics[Medal] = "Silver"
+)
+Bronze Medals
+Bronze Medals =
+CALCULATE(
+    COUNTROWS(Olympics),
+    Olympics[Medal] = "Bronze"
+)
+Conclusion
+
+This Power BI dashboard provides a comprehensive analysis of the Tokyo 2020 Olympics, helping users explore athlete performance, medal achievements, and country-wise Olympic success through interactive visualizations and KPIs.
